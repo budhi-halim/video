@@ -2,7 +2,9 @@
 
 A **14-second film** made with procedural Three.js geometry, animation, textures, and synthesized audio. Foliage parts to reveal a forest clearing; the crowned Sweet Times mascot waves and says “hello.”
 
-[Open the browser demo](https://budhi-halim.github.io/video/)
+[Open the browser demo](https://raw.githack.com/budhi-halim/video/master/index.html) — serves the committed files from this repository. If the source notice appears, choose **Open the page**.
+
+[GitHub Pages address](https://budhi-halim.github.io/video/) — available after the one-time Pages activation described below.
 
 ## Preview and render
 

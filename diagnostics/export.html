@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local video export diagnostic</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #101b24; color: #edf4f2; }
+    body { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1 { line-height: 1.2; }
+    a { color: #a6efd1; }
+    p { max-width: 75ch; }
+    canvas, video { width: min(100%, 640px); height: auto; display: block; border-radius: 12px; background: #081018; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0; }
+    button, select { font: inherit; padding: 10px 14px; border-radius: 8px; border: 1px solid #4b7169; background: #173e37; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled, select:disabled { cursor: default; opacity: .55; }
+    progress { display: block; width: min(100%, 640px); height: 18px; }
+    pre { padding: 16px; overflow-wrap: anywhere; white-space: pre-wrap; background: #172731; border-radius: 10px; font-size: 13px; }
+    #download { display: inline-block; margin: 8px 0 20px; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <p><a href="../">← Forest greeting</a></p>
+  <h1>Local video export diagnostic</h1>
+  <p>This test uses the film's real export pipeline with a simple Canvas2D animation. It creates <strong>exactly 30 frames at 640 × 360 and 30 fps</strong>, plus one second of 48 kHz stereo tones. It requires no WebGL and runs entirely in this browser.</p>
+  <canvas id="canvas" width="640" height="360" aria-label="Colored motion test canvas"></canvas>
+  <div class="controls">
+    <label for="format">Format</label>
+    <select id="format" disabled><option value="auto">Checking encoders…</option></select>
+    <button id="render" type="button" disabled>Render 1-second test</button>
+    <button id="cancel" type="button" hidden>Cancel</button>
+  </div>
+  <progress id="progress" max="1" value="0" aria-label="Export progress"></progress>
+  <p id="status" role="status" aria-live="polite">Checking available codecs…</p>
+  <a id="download" hidden>Download test video</a>
+  <video id="output-video" controls playsinline preload="metadata" hidden aria-label="Exported diagnostic video"></video>
+  <h2>Encoder capabilities</h2>
+  <pre id="capabilities">Checking…</pre>
+  <h2>Export result</h2>
+  <pre id="result">No video exported yet. Press the render button to start.</pre>
+  <script type="module" src="../assets/export-diagnostic.js"></script>
+</body>
+</html>

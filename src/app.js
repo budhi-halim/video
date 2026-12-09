@@ -139,6 +139,8 @@ async function boot(){
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     $('loading-label').textContent='Preparing the soundtrack';
     soundtrack=await createSoundtrack({sampleRate:48000,duration:DURATION});
+    // Keep the independent soundtrack available even on machines without WebGL.
+    $('download-audio').disabled=false;
     $('loading-label').textContent='Growing the forest';
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     movie=createMovie($('film'),{mouthAt:soundtrack.mouthAt});
