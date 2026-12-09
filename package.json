@@ -1,0 +1,19 @@
+{
+  "name": "sweet-times-forest-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A fully procedural Three.js forest film with offline local video export and synthesized audio.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.5",
+    "mespeak": "2.0.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

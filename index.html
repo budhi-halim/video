@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b16">
+  <meta name="description" content="Sweet Times: a 14-second procedural forest film. Preview and render the film with sound on your own computer.">
+  <title>Forest greeting · Sweet Times</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23101b16'/%3E%3Cpath d='M12 31C9 13 28 9 37 10c1 18-11 26-25 21Z' fill='%23d0dca0'/%3E%3Cpath d='m10 38 20-20' stroke='%23d0dca0' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="Sweet Times film home"><span class="brand-mark" aria-hidden="true">st.</span><span>Sweet Times<span class="brand-sub">FILM STUDY 01</span></span></a>
+    <a class="source-link" href="https://github.com/budhi-halim/video" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">A PROCEDURAL SHORT FILM</p><h1>Forest greeting</h1></div><p class="film-meta"><span class="dot"></span> 14 seconds <span class="meta-divider">/</span> Stereo sound</p></section>
+    <div class="studio">
+      <section class="preview-panel" aria-label="Film preview">
+        <div class="viewport" id="viewport">
+          <canvas id="film" aria-label="Sweet Times mascot in a dense forest"></canvas>
+          <div class="loading" id="loading"><div class="loader-leaf" aria-hidden="true"></div><p id="loading-label">Growing the forest</p><span>Preparing the scene and sound</span><div class="loading-line"><i></i></div></div>
+          <button class="poster-play hidden" id="poster-play" aria-label="Play the 14 second film with sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span>Play film</span></button>
+          <div class="render-overlay hidden" id="render-overlay" role="status" aria-live="polite"><span class="render-kicker">RENDERING ON YOUR COMPUTER</span><strong id="render-percent">0%</strong><div class="render-bar"><i id="render-bar"></i></div><p id="render-detail">Preparing frames…</p><button id="cancel-render" class="cancel-button">Cancel render</button></div>
+          <div class="viewport-error hidden" id="viewport-error" role="alert"></div>
+        </div>
+        <div class="transport">
+          <button class="icon-button" id="play" disabled aria-label="Play film"><svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 4 12 8-12 8Z"/></svg></button>
+          <button class="icon-button" id="restart" disabled aria-label="Restart film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          <label class="sr-only" for="timeline">Film position</label><input type="range" id="timeline" min="0" max="14" step="0.01" value="0" disabled>
+          <span class="time"><span id="time">00:00</span><span class="time-total"> / 00:14</span></span>
+          <button class="icon-button" id="mute" disabled aria-label="Mute sound" aria-pressed="false"><svg id="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14"/></svg></button>
+          <button class="icon-button" id="fullscreen" aria-label="Fullscreen preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+        </div>
+        <div class="preview-foot"><span>Preview</span><span id="preview-spec">Preparing…</span><button id="jump-greeting" disabled>Jump to greeting <span aria-hidden="true">↗</span></button></div>
+      </section>
+      <aside class="settings" aria-label="Export settings">
+        <div class="settings-title"><h2>Render video</h2><span class="local-badge">LOCAL</span></div>
+        <p class="settings-description">Choose your output. Your computer renders every frame.</p>
+        <div class="field"><label for="resolution">Resolution</label><select id="resolution"><option value="1280,720">HD · 1280 × 720</option><option value="1920,1080" selected>Full HD · 1920 × 1080</option><option value="2560,1440">QHD · 2560 × 1440</option><option value="3840,2160">4K · 3840 × 2160</option></select></div>
+        <div class="field-row"><div class="field"><label for="fps">Frame rate</label><select id="fps"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60" selected>60 fps</option><option value="120">120 fps</option></select></div><div class="field"><label for="quality">Quality</label><select id="quality"><option value="draft">Draft</option><option value="high" selected>High</option><option value="ultra">Ultra</option></select></div></div>
+        <div class="field"><label for="format">File format</label><select id="format" disabled><option>Checking encoders…</option></select></div>
+        <label class="sound-toggle"><input type="checkbox" id="include-audio" checked><span class="toggle-track" aria-hidden="true"></span><span>Include soundtrack</span></label>
+        <div class="export-summary"><span>14-second film</span><strong id="frame-count">840 frames</strong></div>
+        <button class="render-button" id="render" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><span>Render & save</span></button>
+        <p class="export-note" id="export-note" aria-live="polite">Checking this browser’s video encoders.</p>
+        <a class="download-result hidden" id="download-result" download>Download finished video <span aria-hidden="true">↓</span></a>
+        <div class="saved-status hidden" id="saved-status" role="status"></div>
+        <div class="soundtrack-actions"><button id="download-audio" disabled>Save soundtrack WAV <span aria-hidden="true">↓</span></button></div>
+      </aside>
+    </div>
+    <section class="film-notes" aria-label="Film information"><div><span class="note-number">01</span><div><h3>Foliage reveal</h3><p>Branches part to reveal the clearing.</p></div></div><div><span class="note-number">02</span><div><h3>A familiar face</h3><p>The crowned Sweet Times mascot waves hello.</p></div></div><div><span class="note-number">03</span><div><h3>Sound from code</h3><p>Synthesized speech, music, birds, and rustling leaves.</p></div></div></section>
+    <details class="technical"><summary>About this render</summary><div><p>All geometry, textures, animation, and audio are generated locally from code. The voice uses offline formant synthesis and has a synthetic character. Preview playback can skip frames on a busy computer; video export calculates each frame at its exact timestamp.</p><p id="scene-stats"></p><p>For a long render, keep this page open and your computer awake. Ultra increases shadow resolution; output resolution is selected separately. No video-generation service is used.</p></div></details>
+  </main>
+  <footer><span>Sweet Times</span><span>Three.js · Procedural audio · Local rendering</span><a href="./THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Licenses & source</a></footer>
+  <noscript><div class="noscript">Enable JavaScript to generate and render this film.</div></noscript>
+</body>
+</html>
