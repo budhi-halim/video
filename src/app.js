@@ -160,6 +160,8 @@ async function boot(){
       $('transport').classList.add('hidden');
       $('preview-kind').textContent='Rendered draft';$('preview-spec').textContent='640 × 360 · 24 fps';
       $('jump-greeting').classList.add('hidden');
+      $('format').replaceChildren(new Option('Requires 3D graphics',''));
+      for(const id of ['resolution','fps','quality','include-audio'])$(id).disabled=true;
       setStatus('This browser cannot start 3D graphics. You can watch the rendered draft; local export needs desktop Chrome or Edge with graphics acceleration.',true);
       document.body.dataset.ready='video-fallback';
     }else{
