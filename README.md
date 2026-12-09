@@ -6,6 +6,8 @@ A **14-second film** made with procedural Three.js geometry, animation, textures
 
 [GitHub Pages address](https://budhi-halim.github.io/video/) — available after the one-time Pages activation described below.
 
+[Watch the rendered draft](./previews/forest-greeting.mp4) — a 640 × 360, 24 fps preview generated from this same Three.js scene and soundtrack. The browser automatically shows this video if WebGL is unavailable. Your local export can use higher settings.
+
 ## Preview and render
 
 The published page requires no installation or API key. Use a current desktop Chrome or Edge browser with graphics acceleration enabled. The website delivers the application; **your computer renders and encodes the video locally**.
@@ -38,7 +40,7 @@ The browser chooses the rendering device and encoder. A hardware-encoding prefer
 
 The forest, foliage, mascot, textures, motion, and camera path are created by code. Geometry placement and animation use fixed seeds and explicit timeline values.
 
-Music, wind, rustling leaves, and birds are synthesized from oscillators and filtered noise. The spoken greeting is synthesized locally by the bundled **meSpeak/eSpeak** engine, then mixed into the same 48 kHz stereo soundtrack used for preview and export. Its voice has a deliberately synthetic character. It does not use a cloud speech service or an installed operating-system voice. There are no prerecorded video clips, music tracks, or downloaded image textures.
+Music, wind, rustling leaves, and birds are synthesized from oscillators and filtered noise. The spoken greeting is synthesized locally by the bundled **meSpeak/eSpeak** engine, then mixed into the same 48 kHz stereo soundtrack used for preview and export. Its voice has a deliberately synthetic character. It does not use a cloud speech service or an installed operating-system voice. No external prerecorded video, music, or image textures are used to build the film. The optional rendered draft is an output of this code, and is not used by the interactive 3D renderer or video exporter.
 
 ## Run locally
 
@@ -76,6 +78,14 @@ For the first publication, open repository **Settings → Pages** and choose **G
 | `src/exporter.js` | Explicit-time frame rendering, codec checks, audio muxing, cancellation, and saving |
 | `scripts/build.mjs` | Static browser bundle |
 | `scripts/serve.mjs` | Local preview server |
+
+## Validation
+
+- The complete 14-second draft was rendered from this scene with native EGL/GLES in Node, including the production soundtrack and mouth-motion envelope. All 336 frame checks returned zero graphics errors. The resulting H.264/AAC file was verified as 640 × 360, 24 fps, 14.000 seconds, with stereo 48 kHz audio.
+- High-quality stills with ambient occlusion and bloom were rendered and inspected at the opening and greeting. The foliage covers the first frame, and the mascot's crown, body, and waving hand remain visible after the reveal.
+- The real browser export pipeline was exercised independently with the [encoder diagnostic](./diagnostics/export.html). Its WebM output contained the expected 30 video frames at 30 fps and stereo 48 kHz audio; channel tones were decoded and checked. Compressed audio may add a small amount of container padding.
+
+The review browser did not expose WebGL, so a full browser 3D export and hardware-accelerated MP4 encoding were not tested in that environment. Higher-resolution and 120-fps exports depend on the user's browser, GPU, and supported encoders.
 
 ## Licenses
 

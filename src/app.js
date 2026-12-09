@@ -153,7 +153,18 @@ async function boot(){
     window.__forestFilm={ready:true,movie,soundtrack,seek,pause,play,get time(){return state.time;},get exporting(){return state.exporting;},async testExport(opts={}){pause();state.exporting=true;try{return await exportMovie({...movie,renderFrame:movie.renderFrame,audioBuffer:soundtrack.buffer,duration:DURATION,width:640,height:360,fps:24,quality:'draft',target:null,...opts});}finally{state.exporting=false;resize();}}};
     document.body.dataset.ready='true';
   }catch(e){
-    console.error('Film initialization:',e);$('loading').classList.add('hidden');$('viewport-error').textContent=`The film could not start: ${e.message}. Use a current desktop Chrome or Edge browser with graphics acceleration enabled.`;$('viewport-error').classList.remove('hidden');setStatus('The scene must finish loading before export.',true);document.body.dataset.ready='error';
+    console.error('Film initialization:',e);$('loading').classList.add('hidden');
+    if(/WebGL.*context|context.*WebGL/i.test(e.message)){
+      $('film').classList.add('hidden');
+      const fallback=$('fallback-film');fallback.src='./previews/forest-greeting.mp4';fallback.classList.remove('hidden');
+      $('transport').classList.add('hidden');
+      $('preview-kind').textContent='Rendered draft';$('preview-spec').textContent='640 × 360 · 24 fps';
+      $('jump-greeting').classList.add('hidden');
+      setStatus('This browser cannot start 3D graphics. You can watch the rendered draft; local export needs desktop Chrome or Edge with graphics acceleration.',true);
+      document.body.dataset.ready='video-fallback';
+    }else{
+      $('viewport-error').textContent=`The film could not start: ${e.message}. Use a current desktop Chrome or Edge browser with graphics acceleration enabled.`;$('viewport-error').classList.remove('hidden');setStatus('The scene must finish loading before export.',true);document.body.dataset.ready='error';
+    }
   }
 }
 boot();

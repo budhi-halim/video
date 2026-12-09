@@ -135,7 +135,7 @@ export function makeMushroomTextures(seed = 12) {
 }
 
 // A local +Y leaf with a shaped silhouette, cupped blade and slightly turned tip.
-export function createLeafGeometry({ length = 1, width = .34, bend = .13, segments = 12, across = 4, serration = .015 } = {}) {
+export function createLeafGeometry({ length = 1, width = .34, bend = .13, cup = .18, twist = .02, segments = 12, across = 4, serration = .015 } = {}) {
   const positions = [], uvs = [], indices = [];
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
@@ -144,7 +144,7 @@ export function createLeafGeometry({ length = 1, width = .34, bend = .13, segmen
     for (let j = 0; j <= across; j++) {
       const side = j / across * 2 - 1;
       const x = side * width * .5 * silhouette * edge;
-      const z = bend * (t * t * 1.7 - Math.sin(t * Math.PI) * .45) + side * side * width * .18 * Math.sin(t * Math.PI) + .02 * Math.sin(t * 8) * side;
+      const z = bend * (t * t * 1.7 - Math.sin(t * Math.PI) * .45) + side * side * width * cup * Math.sin(t * Math.PI) + twist * Math.sin(t * 8) * side;
       positions.push(x, t * length, z);
       uvs.push(j / across, t);
       if (i < segments && j < across) {

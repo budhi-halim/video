@@ -270,6 +270,9 @@ export function createForest({ quality = 'high', seed = 419 } = {}) {
   const shrubs = Math.round(130 * dense);
   for (let s = 0; s < shrubs; s++) {
     const p = plantPosition(2.25, 22);
+    // Keep tall foreground saplings outside the camera-to-mascot corridor.
+    // Deterministic displacement preserves the seeded layout of every other plant.
+    if (p.z > 0 && Math.abs(p.x) < 1.65) p.x = (Math.sign(p.x) || 1) * 2.25;
     const height = .65 + rand() * 2.2, yaw = rand() * TAU;
     const top = p.clone().add(new THREE.Vector3(.1, height, .08));
     shrubStems.push(joinPoints(p, top, .025 + height * .007)); shrubStemColors.push(new THREE.Color(.63, .73, .45));

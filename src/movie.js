@@ -15,7 +15,7 @@ const smooth = (a,b,x)=>THREE.MathUtils.smoothstep(x,a,b);
 function makeCurtain(camera) {
   const group = new THREE.Group(); group.name='Opening foliage'; camera.add(group);
   const rand=randomSource(2408), entries=[], materials=[];
-  const geometry=createLeafGeometry({length:1,width:.5,bend:.09,segments:20,across:8,serration:.018});
+  const geometry=createLeafGeometry({length:1,width:.5,bend:.018,cup:.04,twist:.005,segments:36,across:12,serration:.01});
   for(let i=0;i<4;i++) materials.push(createLeafMaterial({color:[0xb4c47d,0x9eaf68,0xd3d99b,0x819a58][i],roughness:.54,wind:.006,seed:17+i}));
   // Overlapping broad leaves fill the entire camera frustum, then flex away in
   // staggered branch-sized groups. The motion is an absolute-time function.
@@ -23,12 +23,16 @@ function makeCurtain(camera) {
     const x=(col-4)*.29+(rand()-.5)*.08,y=(row-2)*.25+(rand()-.5)*.06;
     const mesh=new THREE.Mesh(geometry,materials[(row+col)%4]);
     const side=x<0?-1:1;
-    const z=-1.22-rand()*.15;
+    // Separate neighboring blades in depth so the close-up shows whole leaves,
+    // instead of intersections between several curved surfaces. Scale their
+    // positions with depth to preserve the full-frame projected coverage.
+    const z=-1.22-((row*5+col*3)%11)*.12-rand()*.02;
+    const depthScale=-z/1.22;
     const rot=side*(Math.PI*.34)+(rand()-.5)*.7;
-    mesh.position.set(x,y-.25,z);mesh.rotation.set((rand()-.5)*.5,(rand()-.5)*.5,rot);
-    const scale=.78+rand()*.42;mesh.scale.setScalar(scale);
+    mesh.position.set(x*depthScale,(y-.25)*depthScale,z);mesh.rotation.set((rand()-.5)*.04,(rand()-.5)*.04,rot);
+    const scale=(.78+rand()*.42)*depthScale;mesh.scale.setScalar(scale);
     mesh.castShadow=false;mesh.receiveShadow=true;group.add(mesh);
-    entries.push({mesh,x,y:y-.25,z,rot,side,delay:.55+rand()*.55+Math.abs(x)*.18,phase:rand()*6,scale});
+    entries.push({mesh,x:x*depthScale,y:(y-.25)*depthScale,z,rot,side,delay:.55+rand()*.55+Math.abs(x)*.18,phase:rand()*6,scale,depthScale});
   }
   const stemMat=new THREE.MeshStandardMaterial({color:0x435d25,roughness:.75});
   // Fine stems are visible only where they meet the edges of the opening.
@@ -44,11 +48,11 @@ function makeCurtain(camera) {
       const a=smooth(e.delay,e.delay+3,t);
       const settled=Math.max(0,t-(e.delay+2.1));
       const rebound=Math.sin(settled*4.2)*Math.exp(-settled*1.5)*.055*a;
-      const sweep=e.side*(a*2.35+rebound);
-      e.mesh.position.set(e.x+sweep,e.y+a*(e.y>.1?.55:-.2)+Math.sin(t*1.6+e.phase)*.008,e.z-a*.08);
+      const sweep=e.side*(a*2.35+rebound)*e.depthScale;
+      e.mesh.position.set(e.x+sweep,e.y+(a*(e.y>.1?.55:-.2)+Math.sin(t*1.6+e.phase)*.008)*e.depthScale,e.z-a*.08);
       e.mesh.rotation.z=e.rot-e.side*(a*.76+rebound*2);
       e.mesh.rotation.y=e.side*a*.33+Math.sin(t*.9+e.phase)*.02;
-      e.mesh.rotation.x=.08+Math.sin(t*1.2+e.phase)*.025;
+      e.mesh.rotation.x=.02+Math.sin(t*1.2+e.phase)*.012;
     }
     group.visible=t<5.4;
   }
@@ -83,7 +87,7 @@ export function createMovie(canvas,{mouthAt,quality='high'}={}) {
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
   renderer.setPixelRatio(1);renderer.setSize(1280,720,false);
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   const scene=new THREE.Scene();scene.background=new THREE.Color('#7f9d84');scene.fog=new THREE.FogExp2('#67856b',.029);
   const camera=new THREE.PerspectiveCamera(38,16/9,.08,90);scene.add(camera);
   const env=createEnvironment(renderer);scene.environment=env.texture;scene.environmentIntensity=.65;
